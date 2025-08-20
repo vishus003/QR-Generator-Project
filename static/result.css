@@ -1,0 +1,145 @@
+/* Reset default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #6e8efb, #a777e3);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 10px;
+}
+
+/* Container */
+.container {
+    width: 100%;
+    max-width: 450px;
+    padding: 15px;
+}
+
+/* Card style */
+.form-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+/* Heading */
+h1 {
+    margin-bottom: 10px;
+    color: #6e8efb;
+    font-size: 1.8rem;
+}
+
+/* Description text */
+.description {
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: #555;
+}
+
+/* QR Box */
+.qr-box {
+    display: flex;
+    justify-content: center;
+    margin: 15px 0;
+}
+
+.qr-box img {
+    width: 200px;
+    height: 200px;
+    border: 5px solid #f0f0f0;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+}
+
+/* QR Info */
+.qr-info {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.qr-info p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+/* Title styling with wrapping */
+.qr-info .qr-title {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+    text-align: center;
+    max-width: 90%;
+    margin: 8px auto;
+    font-weight: bold;
+    color: #444;
+}
+
+/* URL styling to wrap long text */
+.qr-info .qr-url {
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    font-size: 13px;
+    color: #000000;
+}
+
+.qr-info .qr-url a {
+    color: #6e8efb;
+    text-decoration: none;
+}
+
+.qr-info .qr-url a:hover {
+    text-decoration: underline;
+}
+
+/* Button group */
+.btn-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    flex: 1;
+    text-align: center;
+    background-color: #6e8efb;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #5a7be0;
+}
+
+.btn.secondary {
+    background-color: #ccc;
+    color: black;
+}
+
+.btn.secondary:hover {
+    background-color: #b0b0b0;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .form-card {
+        padding: 20px;
+    }
+    .btn-group {
+        flex-direction: column;
+    }
+}

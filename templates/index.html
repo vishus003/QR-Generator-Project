@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Maker</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script>
+        function toggleFields() {
+            const type = document.getElementById("data_type").value;
+            document.querySelectorAll(".form-section").forEach(s => s.style.display = "none");
+            const selectedSection = document.getElementById(type + "_fields");
+            if (selectedSection) {
+                selectedSection.style.display = "block";
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            toggleFields(); // Show correct fields on page load
+        });
+    </script>
+</head>
+<body>
+
+<div class="container">
+    <div class="form-card">
+        <h1>Create Your QR Code</h1>
+        <form action="/create" method="post">
+            
+            <!-- Title -->
+            <label for="form_title">Title:</label>
+            <input type="text" id="form_title" name="form_title" placeholder="Enter QR title" required>
+
+            <!-- Type Selector -->
+            <label for="data_type">Select QR Type:</label>
+            <select id="data_type" name="data_type" onchange="toggleFields()" required>
+                <option value="url" selected>URL</option>
+                <option value="text">Text</option>
+                <option value="contact">Contact</option>
+                <option value="wifi">Wi-Fi</option>
+            </select>
+
+            <!-- URL Fields -->
+            <div id="url_fields" class="form-section">
+                <label>URL:</label>
+                <input type="url" name="form_url" placeholder="https://example.com">
+            </div>
+
+            <!-- Text Fields -->
+            <div id="text_fields" class="form-section" style="display:none;">
+                <label>Text:</label>
+                <textarea name="form_text" placeholder="Enter your text"></textarea>
+            </div>
+
+            <!-- Contact Fields -->
+            <div id="contact_fields" class="form-section" style="display:none;">
+                <label>Name:</label>
+                <input type="text" name="contact_name">
+                <label>Phone:</label>
+                <input type="text" name="contact_phone">
+                <label>Email:</label>
+                <input type="email" name="contact_email">
+            </div>
+
+            <!-- Wi-Fi Fields -->
+            <div id="wifi_fields" class="form-section" style="display:none;">
+                <label>SSID:</label>
+                <input type="text" name="wifi_ssid">
+                <label>Password:</label>
+                <input type="text" name="wifi_password">
+                <label>Encryption:</label>
+                <select name="wifi_encryption">
+                    <option value="WPA">WPA/WPA2</option>
+                    <option value="WEP">WEP</option>
+                    <option value="">None</option>
+                </select>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit">Generate QR</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
